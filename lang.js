@@ -1,10 +1,9 @@
-// TR/EN geçişi: tarayıcı dili Türkçe değilse İngilizce açılır; seçim hatırlanır.
+// TR/EN geçişi: site İngilizce açılır, ziyaretçi TR'ye geçerse seçim hatırlanır.
 (function () {
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var nav = (navigator.language || 'tr').toLowerCase();
-  var lang = saved || (nav.indexOf('tr') === 0 ? 'tr' : 'en');
+  var lang = saved === 'tr' ? 'tr' : 'en';
 
   function apply(l) {
     root.lang = l;
