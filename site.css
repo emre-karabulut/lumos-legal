@@ -12,6 +12,11 @@
   src: url("assets/fonts/nunito-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* Fredoka'da Ğ ğ İ yok: bu üç harf FredokaTR ailesiyle Nunito ExtraBold'dan gelir (ağırlık 800'e sabit, ince durmasın) */
+@font-face { font-family: "FredokaTR"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("assets/fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130; }
+
 /* Lumos Studio marka paleti (docs/brand/lumos-studio) */
 :root {
   --midnight: #1F1F1F;
@@ -23,7 +28,7 @@
   --soft: #6b6358;
   --radius: 22px;
   --round: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --display: "Fredoka", "FredokaTR", "Nunito", ui-rounded, system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
