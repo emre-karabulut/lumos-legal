@@ -108,6 +108,26 @@ html:not([data-lang]) [lang="tr"]:not(html) { display: none; }
 .shots img { width: 100%; border-radius: 18px; border: 2px solid var(--midnight); background: var(--cream); }
 .links { display: flex; gap: 20px; font-weight: 700; margin-bottom: 0; }
 
+/* Test (beta) bölümü */
+.beta {
+  margin: 24px 0 20px; padding: 22px 24px; border-radius: 18px;
+  background: var(--cream); border: 2px dashed var(--midnight);
+}
+.beta h3 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 6px; }
+.beta-lead { margin: 0 0 16px; max-width: 60ch; }
+.beta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.beta-card {
+  background: #fff; border: 2px solid var(--midnight); border-radius: 16px; padding: 16px 18px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.beta-card h4 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0 0 6px; }
+.beta-card ol { margin: 0 0 14px; padding-left: 20px; flex: 1; }
+.beta-card li { margin: 4px 0; }
+.beta-card li a { font-weight: 800; color: #b8551f; }
+.beta-card .btn { padding: 10px 20px; font-size: 15px; }
+.beta .hint { margin: 14px 0 0; }
+.beta .hint a { color: #b8551f; font-weight: 700; }
+
 /* Ekip şeridi */
 .crew {
   max-width: 1040px; margin: 56px auto 0; padding: 0 20px;
@@ -169,6 +189,8 @@ details a { color: #b8551f; }
   .games { padding: 0 12px; }
   .game { padding: 20px; }
   .badge { margin-left: 0; }
+  .beta { padding: 18px 16px; }
+  .beta-grid { grid-template-columns: 1fr; }
   .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .shots img { scroll-snap-align: start; }
   .crew img:nth-child(n+4) { display: none; }
