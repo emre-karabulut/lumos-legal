@@ -132,6 +132,25 @@ html:not([data-lang]) [lang="tr"]:not(html) { display: none; }
 .beta .hint { margin: 14px 0 0; }
 .beta .hint a { color: #b8551f; font-weight: 700; }
 
+/* Wash Guy hikaye seridi: kartlar bitisik, tek panorama gibi kayar */
+.story { position: relative; margin: 20px 0 8px; border-radius: 22px; overflow: hidden; background: #2a78e6; border: 2px solid var(--midnight); }
+.story-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+.story-track::-webkit-scrollbar { display: none; }
+.story-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.story-track img { flex: 0 0 auto; display: block; width: clamp(230px, 31%, 330px); height: auto; scroll-snap-align: start; user-select: none; -webkit-user-drag: none; }
+.story-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 52px; height: 52px; border-radius: 50%;
+  border: 3px solid var(--midnight); background: var(--sunny); color: var(--midnight); font: 800 34px/1 var(--display); cursor: pointer;
+  display: grid; place-items: center; padding: 0 0 4px; box-shadow: 0 4px 0 var(--midnight); transition: opacity .2s, transform .15s;
+}
+.story-nav:hover { transform: translateY(-52%); }
+.story-nav.prev { left: 12px; } .story-nav.next { right: 12px; }
+.story.at-start .prev, .story.at-end .next { opacity: 0; pointer-events: none; }
+@media (max-width: 680px) {
+  .story-track img { width: 72vw; max-width: 320px; }
+  .story-nav { width: 44px; height: 44px; font-size: 28px; }
+}
+
 /* Ekip şeridi */
 .crew {
   max-width: 1040px; margin: 56px auto 0; padding: 0 20px;
