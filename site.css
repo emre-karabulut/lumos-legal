@@ -74,7 +74,7 @@ html:not([data-lang]) [lang="tr"]:not(html) { display: none; }
 }
 .hero::before {
   content: ""; position: absolute; right: -60px; bottom: -90px; width: 520px; height: 420px;
-  background: url("assets/lumos-amblem.png") no-repeat center / contain; opacity: .08;
+  background: url("assets/lumos-amblem.webp") no-repeat center / contain; opacity: .08;
 }
 .hero > * { position: relative; }
 .hero h1 { font-family: var(--display); font-size: clamp(40px, 6.2vw, 68px); line-height: 1.02; margin: 0 0 16px; letter-spacing: -0.01em; font-weight: 700; }

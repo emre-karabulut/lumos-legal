@@ -3,19 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumos Studios — Mobile games</title>
-<meta name="description" content="Lumos Studios is a small, independent mobile game studio. Our games: Delivery Guy: Kurye and Wash Guy.">
-<meta property="og:title" content="Lumos Studios">
+<title>Lumos Studios — Mobile games | Mobil oyunlar</title>
+<meta name="description" content="Lumos Studios is a small independent mobile game studio: Delivery Guy: Kurye and Wash Guy. Tek elle oynanan, sıcak ve sade mobil oyunlar.">
+<link rel="canonical" href="https://playlumos.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumos Studios">
+<meta property="og:url" content="https://playlumos.com/">
+<meta property="og:title" content="Lumos Studios — Small games, big smiles">
 <meta property="og:description" content="Warm, simple, one-handed mobile games: Delivery Guy: Kurye and Wash Guy.">
-<meta property="og:image" content="https://playlumos.com/assets/lumos-logo.png">
+<meta property="og:image" content="https://playlumos.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lumos Studios: Small games, big smiles. Delivery Guy and Wash Guy icons.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lumos Studios — Small games, big smiles">
+<meta name="twitter:description" content="Warm, simple, one-handed mobile games: Delivery Guy: Kurye and Wash Guy.">
+<meta name="twitter:image" content="https://playlumos.com/assets/og-image.jpg">
 <meta name="theme-color" content="#FFC94D">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://playlumos.com/#org","name":"Lumos Studios","url":"https://playlumos.com/","logo":"https://playlumos.com/assets/lumos-logo.png","email":"hello@playlumos.com","areaServed":"TR","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"destek@playlumos.com","availableLanguage":["en","tr"]}},
+{"@type":"WebSite","@id":"https://playlumos.com/#site","url":"https://playlumos.com/","name":"Lumos Studios","inLanguage":["en","tr"],"publisher":{"@id":"https://playlumos.com/#org"}},
+{"@type":"VideoGame","@id":"https://playlumos.com/#deliveryguy","name":"Delivery Guy: Kurye","description":"Grow your own courier company across five Turkish cities, from Antalya to İstanbul.","url":"https://playlumos.com/#oyunlar","image":"https://playlumos.com/assets/deliveryguy-icon.png","gamePlatform":["iOS","Android"],"applicationCategory":"GameApplication","genre":"Simulation","inLanguage":["en","tr"],"publisher":{"@id":"https://playlumos.com/#org"}},
+{"@type":"VideoGame","@id":"https://playlumos.com/#washguy","name":"Wash Guy","description":"Start with a single bay and a sponge, end with a car wash chain.","url":"https://playlumos.com/#washguy","image":"https://playlumos.com/assets/washguy-icon.png","gamePlatform":["iOS","Android"],"applicationCategory":"GameApplication","genre":"Simulation","inLanguage":["en","tr"],"publisher":{"@id":"https://playlumos.com/#org"}}
+]}
+</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="assets/lumos-logo.png" alt="Lumos Studio" width="184" height="60"></a>
+  <a class="brand" href="./"><img src="assets/lumos-logo.webp" alt="Lumos Studio" width="184" height="60"></a>
   <nav>
     <a href="#oyunlar"><span lang="tr">Oyunlar</span><span lang="en">Games</span></a>
     <a href="#hakkimizda" class="nav-about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
@@ -37,13 +61,13 @@
     </p>
     <a class="btn" href="#oyunlar"><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a>
   </div>
-  <img class="hero-mascot" src="assets/chars/kurye.png" alt="" width="178" height="153">
+  <img class="hero-mascot" src="assets/chars/kurye.webp" alt="" fetchpriority="high" width="178" height="153">
 </section>
 
 <section id="oyunlar" class="games">
   <article class="game">
     <div class="game-head">
-      <img class="game-icon" src="assets/deliveryguy-icon.png" alt="Delivery Guy: Kurye" width="72" height="72">
+      <img class="game-icon" src="assets/deliveryguy-icon.webp" alt="Delivery Guy: Kurye" width="72" height="72">
       <div>
         <h2>Delivery Guy: Kurye</h2>
         <p class="sub">
@@ -60,12 +84,12 @@
     <div class="story warm" data-story>
       <button class="story-nav prev" type="button" aria-label="Previous"><span aria-hidden="true">‹</span></button>
       <div class="story-track">
-        <img data-shot="dg_01_teslimat" src="assets/shots/en_dg_01_teslimat.jpg" alt="Delivery Guy: Kurye" width="810" height="1752">
-        <img data-shot="dg_02_gece" src="assets/shots/en_dg_02_gece.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="dg_03_yagmur" src="assets/shots/en_dg_03_yagmur.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="dg_04_market" src="assets/shots/en_dg_04_market.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="dg_05_filo" src="assets/shots/en_dg_05_filo.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="dg_06_sehirler" src="assets/shots/en_dg_06_sehirler.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="dg_01_teslimat" loading="lazy" src="assets/shots/en_dg_01_teslimat.webp" alt="Delivery Guy: Kurye: a courier delivering parcels in a pickup truck" width="810" height="1752">
+        <img data-shot="dg_02_gece" src="assets/shots/en_dg_02_gece.webp" alt="Delivery Guy: Kurye: night deliveries through the city" loading="lazy" width="810" height="1752">
+        <img data-shot="dg_03_yagmur" src="assets/shots/en_dg_03_yagmur.webp" alt="Delivery Guy: Kurye: delivering parcels in the rain" loading="lazy" width="810" height="1752">
+        <img data-shot="dg_04_market" src="assets/shots/en_dg_04_market.webp" alt="Delivery Guy: Kurye: grocery store deliveries" loading="lazy" width="810" height="1752">
+        <img data-shot="dg_05_filo" src="assets/shots/en_dg_05_filo.webp" alt="Delivery Guy: Kurye: grow your own courier fleet" loading="lazy" width="810" height="1752">
+        <img data-shot="dg_06_sehirler" src="assets/shots/en_dg_06_sehirler.webp" alt="Delivery Guy: Kurye: five Turkish cities from Antalya to İstanbul" loading="lazy" width="810" height="1752">
       </div>
       <button class="story-nav next" type="button" aria-label="Next"><span aria-hidden="true">›</span></button>
     </div>
@@ -107,7 +131,7 @@
 
   <article id="washguy" class="game">
     <div class="game-head">
-      <img class="game-icon" src="assets/washguy-icon.png" alt="Wash Guy" width="72" height="72">
+      <img class="game-icon" src="assets/washguy-icon.webp" alt="Wash Guy" width="72" height="72">
       <div>
         <h2>Wash Guy</h2>
         <p class="sub">
@@ -124,12 +148,12 @@
     <div class="story" data-story>
       <button class="story-nav prev" type="button" aria-label="Previous"><span aria-hidden="true">‹</span></button>
       <div class="story-track">
-        <img data-shot="01_hero" src="assets/shots/en_01_hero.jpg" alt="Wash Guy" width="810" height="1752">
-        <img data-shot="02_sira" src="assets/shots/en_02_sira.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="03_kopuk" src="assets/shots/en_03_kopuk.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="04_durula" src="assets/shots/en_04_durula.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="05_para" src="assets/shots/en_05_para.jpg" alt="" loading="lazy" width="810" height="1752">
-        <img data-shot="06_ekip" src="assets/shots/en_06_ekip.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="01_hero" loading="lazy" src="assets/shots/en_01_hero.webp" alt="Wash Guy: a busy car wash with muddy cars waiting at every bay" width="810" height="1752">
+        <img data-shot="02_sira" src="assets/shots/en_02_sira.webp" alt="Wash Guy: a queue of muddy cars lined up at the car wash" loading="lazy" width="810" height="1752">
+        <img data-shot="03_kopuk" src="assets/shots/en_03_kopuk.webp" alt="Wash Guy: covering a car in foam at the wash bay" loading="lazy" width="810" height="1752">
+        <img data-shot="04_durula" src="assets/shots/en_04_durula.webp" alt="Wash Guy: rinsing the foam off a car until it shines" loading="lazy" width="810" height="1752">
+        <img data-shot="05_para" src="assets/shots/en_05_para.webp" alt="Wash Guy: a shiny car and stacks of cash next to the bay" loading="lazy" width="810" height="1752">
+        <img data-shot="06_ekip" src="assets/shots/en_06_ekip.webp" alt="Wash Guy: your crew of washers and vacuum workers at the lounge" loading="lazy" width="810" height="1752">
       </div>
       <button class="story-nav next" type="button" aria-label="Next"><span aria-hidden="true">›</span></button>
     </div>
@@ -147,11 +171,11 @@
 </section>
 
 <section class="crew" aria-hidden="true">
-  <img src="assets/chars/barista.png" alt="" width="178" height="151" loading="lazy">
-  <img src="assets/chars/tamirci.png" alt="" width="179" height="154" loading="lazy">
-  <img src="assets/chars/asci.png" alt="" width="178" height="167" loading="lazy">
-  <img src="assets/chars/bahcivan.png" alt="" width="179" height="158" loading="lazy">
-  <img src="assets/chars/kasif.png" alt="" width="181" height="154" loading="lazy">
+  <img src="assets/chars/barista.webp" alt="" width="178" height="151" loading="lazy">
+  <img src="assets/chars/tamirci.webp" alt="" width="179" height="154" loading="lazy">
+  <img src="assets/chars/asci.webp" alt="" width="178" height="167" loading="lazy">
+  <img src="assets/chars/bahcivan.webp" alt="" width="179" height="158" loading="lazy">
+  <img src="assets/chars/kasif.webp" alt="" width="181" height="154" loading="lazy">
 </section>
 <p class="crew-note">
   <span lang="tr">Sıradaki oyunlar yolda.</span>
@@ -173,17 +197,17 @@
   </div>
   <ul class="values">
     <li>
-      <img src="assets/icons/koli.png" alt="" width="67" height="61">
+      <img src="assets/icons/koli.webp" alt="" width="67" height="61">
       <strong><span lang="tr">Tek elle oyna</span><span lang="en">One-handed play</span></strong>
       <span lang="tr">Metroda, kuyrukta, kanepede.</span><span lang="en">On the subway, in line, on the couch.</span>
     </li>
     <li>
-      <img src="assets/icons/kahve.png" alt="" width="61" height="66">
+      <img src="assets/icons/kahve.webp" alt="" width="61" height="66">
       <strong><span lang="tr">Kısa seanslar</span><span lang="en">Short sessions</span></strong>
       <span lang="tr">Bir kahve molasına sığan oyunlar.</span><span lang="en">Games that fit in a coffee break.</span>
     </li>
     <li>
-      <img src="assets/icons/filiz.png" alt="" width="64" height="55">
+      <img src="assets/icons/filiz.webp" alt="" width="64" height="55">
       <strong><span lang="tr">Küçük ama özenli</span><span lang="en">Small but careful</span></strong>
       <span lang="tr">Küçük ekip, her ayrıntıya özen.</span><span lang="en">A small team that cares about the details.</span>
     </li>
@@ -191,7 +215,7 @@
 </section>
 
 <footer>
-  <img src="assets/lumos-logo-beyaz.png" alt="Lumos Studio" width="147" height="48">
+  <img src="assets/lumos-logo-beyaz.webp" alt="Lumos Studio" width="147" height="48">
   <p>
     <a href="#hakkimizda"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a> ·
     <a href="destek.html"><span lang="tr">Destek</span><span lang="en">Support</span></a> ·
