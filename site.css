@@ -134,6 +134,7 @@ html:not([data-lang]) [lang="tr"]:not(html) { display: none; }
 
 /* Wash Guy hikaye seridi: kartlar bitisik, tek panorama gibi kayar */
 .story { position: relative; margin: 20px 0 8px; border-radius: 22px; overflow: hidden; background: #2a78e6; border: 2px solid var(--midnight); }
+.story.warm { background: #ff8a1c; }
 .story-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
 .story-track::-webkit-scrollbar { display: none; }
 .story-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
