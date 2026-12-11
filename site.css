@@ -104,6 +104,10 @@ html:not([data-lang]) [lang="tr"]:not(html) { display: none; }
   background: var(--teal); color: #fff; padding: 5px 12px; border-radius: 999px;
 }
 .game > p { max-width: 68ch; }
+.game + .game { margin-top: 32px; }
+.badge-soon { background: var(--lavender); color: var(--midnight); }
+.feats { margin: 0 0 20px; padding-left: 22px; max-width: 68ch; }
+.feats li { margin: 4px 0; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 8px; }
 .shots img { width: 100%; border-radius: 18px; border: 2px solid var(--midnight); background: var(--cream); }
 .links { display: flex; gap: 20px; font-weight: 700; margin-bottom: 0; }
