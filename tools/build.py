@@ -10,6 +10,7 @@ Türkçe sayfalar /tr/ altına gider.
 Gizlilik sayfaları (washguy/privacy.html, deliveryguy/privacy.html) çift dilli kalır, üretilmez.
 """
 import datetime
+import hashlib
 import json
 import pathlib
 import re
@@ -293,6 +294,12 @@ def render(page, lang):
         return v
 
     text = re.sub(r"\{\{([\w:]+)\}\}", sub, text)
+    # CSS/JS adreslerine içerik özeti: GitHub Pages dosyaları 10 dk önbelleğe alır, HTML ile CSS ayrı sürümlerde kalmasın
+    def versioned(m):
+        f = ROOT / m.group(1).lstrip("/")
+        return f'{m.group(0)[:-1]}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"'
+
+    text = re.sub(r'(?<=["=])(/(?:site\.css|lang\.js|story\.js))"', lambda m: versioned(m), text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text
 
