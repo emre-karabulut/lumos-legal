@@ -114,10 +114,17 @@
       <span lang="tr">Tek peron ve bir süngerle başla, bir oto yıkama zinciriyle bitir. Çamurlu arabalar gelir, sen parlayana kadar yıkarsın, peronun yanında nakit desteleri yığılır. Parayı yeni peronlara, işçilere ve makinelere harca; açılacak bir şey hep vardır.</span>
       <span lang="en">Start with a single bay and a sponge, end with a car wash chain. Muddy cars roll in, you scrub them until they shine, and stacks of cash pile up next to the bay. Spend it on new bays, workers and machines: there is always one more thing to unlock.</span>
     </p>
-    <div class="shots">
-      <img data-shot="01_yikama" src="assets/shots/en_01_yikama.jpg" alt="Wash Guy" loading="lazy" width="810" height="1752">
-      <img data-shot="02_sira" src="assets/shots/en_02_sira.jpg" alt="Wash Guy" loading="lazy" width="810" height="1752">
-      <img data-shot="03_bina" src="assets/shots/en_03_bina.jpg" alt="Wash Guy" loading="lazy" width="810" height="1752">
+    <div class="story" data-story>
+      <button class="story-nav prev" type="button" aria-label="Previous"><span aria-hidden="true">‹</span></button>
+      <div class="story-track">
+        <img data-shot="01_hero" src="assets/shots/en_01_hero.jpg" alt="Wash Guy" width="810" height="1752">
+        <img data-shot="02_sira" src="assets/shots/en_02_sira.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="03_kopuk" src="assets/shots/en_03_kopuk.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="04_durula" src="assets/shots/en_04_durula.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="05_para" src="assets/shots/en_05_para.jpg" alt="" loading="lazy" width="810" height="1752">
+        <img data-shot="06_ekip" src="assets/shots/en_06_ekip.jpg" alt="" loading="lazy" width="810" height="1752">
+      </div>
+      <button class="story-nav next" type="button" aria-label="Next"><span aria-hidden="true">›</span></button>
     </div>
     <ul class="feats">
       <li><span lang="tr">Tek parmak yeter</span><span lang="en">One finger is all you need</span></li>
@@ -191,5 +198,20 @@
 </footer>
 
 <script src="lang.js"></script>
+<script>
+// Wash Guy hikaye seridi: ok dugmeleri + surukleyerek kaydirma
+document.querySelectorAll('[data-story]').forEach(function (box) {
+  var track = box.querySelector('.story-track');
+  var step = function () { var img = track.querySelector('img'); return img ? img.getBoundingClientRect().width : 300; };
+  box.querySelector('.prev').addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  box.querySelector('.next').addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  var down = false, startX = 0, startLeft = 0;
+  track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; startX = e.clientX; startLeft = track.scrollLeft; track.classList.add('drag'); });
+  window.addEventListener('pointerup', function () { down = false; track.classList.remove('drag'); });
+  window.addEventListener('pointermove', function (e) { if (down) track.scrollLeft = startLeft - (e.clientX - startX); });
+  function edges() { box.classList.toggle('at-start', track.scrollLeft < 8); box.classList.toggle('at-end', track.scrollLeft + track.clientWidth > track.scrollWidth - 8); }
+  track.addEventListener('scroll', edges, { passive: true }); edges();
+});
+</script>
 </body>
 </html>
