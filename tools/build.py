@@ -60,6 +60,22 @@ PAGES = {
         },
         "og_image_alt": {"en": "Lumos Studios support", "tr": "Lumos Studios destek"},
     },
+    "presskit": {
+        "src": "presskit.html",
+        "url": {"en": "/presskit/", "tr": "/tr/presskit/"},
+        "og_type": "website",
+        "title": {"en": "Press Kit — Lumos Studios", "tr": "Basın Kiti — Lumos Studios"},
+        "description": {
+            "en": "Press kit for Lumos Studios, maker of Delivery Guy: Kurye and Wash Guy: fact sheet, descriptions, logos, icons and screenshots to download.",
+            "tr": "Delivery Guy: Kurye ve Wash Guy'ın yapımcısı Lumos Studios basın kiti: künye, tanıtım metinleri, logolar, ikonlar ve indirilebilir ekran görüntüleri.",
+        },
+        "og_title": {"en": "Press Kit — Lumos Studios", "tr": "Basın Kiti — Lumos Studios"},
+        "og_description": {
+            "en": "Fact sheet, logos, icons and screenshots for Delivery Guy: Kurye and Wash Guy.",
+            "tr": "Delivery Guy: Kurye ve Wash Guy için künye, logolar, ikonlar ve ekran görüntüleri.",
+        },
+        "og_image_alt": {"en": "Lumos Studios press kit", "tr": "Lumos Studios basın kiti"},
+    },
     "washguy": {
         "src": "washguy.html",
         "url": {"en": "/washguy/", "tr": "/tr/washguy/"},
@@ -164,6 +180,14 @@ def out_path(url):
     return ROOT / rel
 
 
+def file_size(rel):
+    f = ROOT / rel
+    if not f.exists():
+        return "?"
+    kb = f.stat().st_size / 1024
+    return f"{kb / 1024:.1f} MB" if kb >= 1024 else f"{round(kb)} KB"
+
+
 def story(game, lang, eager):
     g = GAMES[game]
     ui = UI[lang]
@@ -213,6 +237,8 @@ def jsonld(page, lang):
 
     if page == "home":
         graph = [org, site, game_ld("deliveryguy", False), game_ld("washguy", False)]
+    elif page == "presskit":
+        graph = [org, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p["title"][lang], "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}}, crumbs(p["title"][lang])]
     elif page == "support":
         graph = [org, {"@type": "ContactPage", "@id": url + "#page", "url": url, "name": p["title"][lang], "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}}, crumbs(p["title"][lang])]
     else:
@@ -254,7 +280,7 @@ def render(page, lang):
     if lang == "tr":
         def tr_href(m):
             u = m.group(1)
-            if re.match(r"^/(#.*)?$", u) or re.match(r"^/(destek\.html|washguy/|deliveryguy/)(#.*)?$", u):
+            if re.match(r"^/(#.*)?$", u) or re.match(r"^/(destek\.html|washguy/|deliveryguy/|presskit/)(#.*)?$", u):
                 return f'href="/tr{u}"'
             return m.group(0)
 
@@ -279,6 +305,10 @@ def render(page, lang):
             if lang == "en" else ""
         ),
         "jsonld": jsonld(page, lang),
+        "palette_label": "Palette" if lang == "en" else "Renk paleti",
+        "size_dg": file_size("presskit/delivery-guy-assets.zip"),
+        "size_wg": file_size("presskit/wash-guy-assets.zip"),
+        "size_logos": file_size("presskit/lumos-studios-logos.zip"),
     }
 
     def sub(m):
