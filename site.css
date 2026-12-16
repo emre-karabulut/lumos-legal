@@ -115,7 +115,7 @@ a.lang { display: inline-block; line-height: 1.5; }
 .game .sub { margin: 2px 0 0; color: var(--soft); font-weight: 600; }
 .badge {
   margin-left: auto; font-size: 14px; font-weight: 800;
-  background: var(--teal); color: #fff; padding: 5px 12px; border-radius: 999px;
+  background: var(--teal); color: var(--midnight); padding: 5px 12px; border-radius: 999px;
 }
 .game > p { max-width: 68ch; }
 .game + .game { margin-top: 32px; }
@@ -126,26 +126,19 @@ a.lang { display: inline-block; line-height: 1.5; }
 .shots img { width: 100%; border-radius: 18px; border: 2px solid var(--midnight); background: var(--cream); }
 .links { display: flex; gap: 20px; font-weight: 700; margin-bottom: 0; }
 
-/* Test (beta) bölümü */
-.beta {
-  margin: 24px 0 20px; padding: 22px 24px; border-radius: 18px;
-  background: var(--cream); border: 2px dashed var(--midnight);
+/* Delivery Guy */
+.app-store {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 20px; font-size: 16px; line-height: 1.4; text-align: center;
 }
-.beta h3 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 6px; }
-.beta-lead { margin: 0 0 16px; max-width: 60ch; }
-.beta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.beta-card {
-  background: #fff; border: 2px solid var(--midnight); border-radius: 16px; padding: 16px 18px;
-  display: flex; flex-direction: column; align-items: flex-start;
-}
-.beta-card h4 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0 0 6px; }
-.beta-card ol { margin: 0 0 14px; padding-left: 20px; flex: 1; }
-.beta-card li { margin: 4px 0; }
-.beta-card li a { font-weight: 800; color: #b8551f; }
-.beta-card .btn { padding: 10px 20px; font-size: 15px; }
-.beta .hint { margin: 14px 0 0; }
-.beta .hint a { color: #b8551f; font-weight: 700; }
-
+.app-store svg { flex: none; }
+.download { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin: 20px 0; }
+.download .android { margin: 0; border: none; padding: 0; background: transparent; }
+.android summary { padding: 9px 0; font-size: 16px; }
+.android ol { margin: 6px 0 0; padding-left: 22px; }
+.android a { color: inherit; font-weight: 700; }
+.android[open] { flex-basis: 100%; }
+.hero .app-store { box-shadow: 0 4px 0 #bb7920; }
 /* Wash Guy hikaye seridi: kartlar bitisik, tek panorama gibi kayar */
 .story { position: relative; margin: 20px 0 8px; border-radius: 22px; overflow: hidden; background: #2a78e6; border: 2px solid var(--midnight); }
 .story.warm { background: #ff8a1c; }
@@ -227,9 +220,10 @@ details a { color: #b8551f; }
   .hero-icon { width: 118px; }
   .games { padding: 0 12px; }
   .game { padding: 20px; }
+  .game-head > div { flex: 1 0 55%; }
   .badge { margin-left: 0; }
-  .beta { padding: 18px 16px; }
-  .beta-grid { grid-template-columns: 1fr; }
+  .app-store { font-size: 15px; padding: 13px 16px; }
+  .links { flex-wrap: wrap; gap: 10px 16px; }
   .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .shots img { scroll-snap-align: start; }
   .crew img:nth-child(n+4) { display: none; }
@@ -281,7 +275,6 @@ details a { color: #b8551f; }
 .gp .lead { max-width: 68ch; margin-top: 20px; }
 .gp .story { margin: 24px 0 8px; }
 .gp .feats { padding-left: 22px; }
-.gp .beta { margin: 32px 0 8px; }
 .steps { list-style: none; counter-reset: step; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .steps li { counter-increment: step; background: #fff; border: 2px solid var(--midnight); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
 .steps li::before { content: counter(step); font: 700 22px/1 var(--display); width: 38px; height: 38px; display: grid; place-items: center; background: var(--sunny); border: 2px solid var(--midnight); border-radius: 50%; margin-bottom: 6px; }

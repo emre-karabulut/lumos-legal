@@ -18,6 +18,9 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 SITE = "https://playlumos.com"
+APP_STORE_ID = "6805503670"
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_STORE_ID}"
+DELIVERY_NAME = {"en": "Delivery Guy: Courier Rush", "tr": "Delivery Guy: Kurye Oyunu"}
 TODAY = datetime.date.today().isoformat()
 
 # --- Sayfalar: kaynak dosya, her dildeki adres, her dildeki meta ------------------------------------
@@ -31,13 +34,13 @@ PAGES = {
             "tr": "Lumos Studios — Küçük Mobil Oyunlar, Büyük Keyif",
         },
         "description": {
-            "en": "Independent mobile game studio from Türkiye making warm, simple, one-handed games: Delivery Guy: Kurye (courier sim) and Wash Guy (car wash game).",
-            "tr": "Türkiye'den bağımsız mobil oyun stüdyosu. Tek elle oynanan, sıcak ve sade oyunlar: Delivery Guy: Kurye (kurye simülasyonu) ve Wash Guy (oto yıkama oyunu).",
+            "en": "Independent mobile game studio from Türkiye making warm, simple, one-handed games: Delivery Guy: Courier Rush and Wash Guy (car wash game).",
+            "tr": "Türkiye'den bağımsız mobil oyun stüdyosu. Tek elle oynanan, sıcak ve sade oyunlar: Delivery Guy: Kurye Oyunu ve Wash Guy (oto yıkama oyunu).",
         },
         "og_title": {"en": "Lumos Studios — Small games, big smiles", "tr": "Lumos Studios — Küçük oyunlar, büyük keyif"},
         "og_description": {
-            "en": "Warm, simple, one-handed mobile games: Delivery Guy: Kurye and Wash Guy.",
-            "tr": "Tek elle oynanan, sıcak ve sade mobil oyunlar: Delivery Guy: Kurye ve Wash Guy.",
+            "en": "Download Delivery Guy: Courier Rush for free on the App Store and discover Wash Guy.",
+            "tr": "Delivery Guy: Kurye Oyunu’nu App Store’dan ücretsiz indir, Wash Guy’ı keşfet.",
         },
         "og_image_alt": {
             "en": "Lumos Studios: Small games, big smiles. Delivery Guy and Wash Guy icons.",
@@ -50,13 +53,13 @@ PAGES = {
         "og_type": "website",
         "title": {"en": "Support and FAQ — Lumos Studios", "tr": "Destek ve Sık Sorulanlar — Lumos Studios"},
         "description": {
-            "en": "Get help with Delivery Guy: Kurye and Wash Guy. Write to destek@playlumos.com and read the answers to common questions.",
-            "tr": "Delivery Guy: Kurye ve Wash Guy için yardım al. destek@playlumos.com adresine yaz, sık sorulan soruların yanıtlarını oku.",
+            "en": "Get help with Delivery Guy: Courier Rush and Wash Guy. Write to destek@playlumos.com and read the answers to common questions.",
+            "tr": "Delivery Guy: Kurye Oyunu ve Wash Guy için yardım al. destek@playlumos.com adresine yaz, sık sorulan soruların yanıtlarını oku.",
         },
         "og_title": {"en": "Support and FAQ — Lumos Studios", "tr": "Destek ve Sık Sorulanlar — Lumos Studios"},
         "og_description": {
-            "en": "Get help with Delivery Guy: Kurye and Wash Guy.",
-            "tr": "Delivery Guy: Kurye ve Wash Guy için yardım al.",
+            "en": "Get help with Delivery Guy: Courier Rush and Wash Guy.",
+            "tr": "Delivery Guy: Kurye Oyunu ve Wash Guy için yardım al.",
         },
         "og_image_alt": {"en": "Lumos Studios support", "tr": "Lumos Studios destek"},
     },
@@ -66,13 +69,13 @@ PAGES = {
         "og_type": "website",
         "title": {"en": "Press Kit — Lumos Studios", "tr": "Basın Kiti — Lumos Studios"},
         "description": {
-            "en": "Press kit for Lumos Studios, maker of Delivery Guy: Kurye and Wash Guy: fact sheet, descriptions, logos, icons and screenshots to download.",
-            "tr": "Delivery Guy: Kurye ve Wash Guy'ın yapımcısı Lumos Studios basın kiti: künye, tanıtım metinleri, logolar, ikonlar ve indirilebilir ekran görüntüleri.",
+            "en": "Press kit for Lumos Studios, maker of Delivery Guy: Courier Rush and Wash Guy: fact sheet, descriptions, logos, icons and screenshots to download.",
+            "tr": "Delivery Guy: Kurye Oyunu ve Wash Guy'ın yapımcısı Lumos Studios basın kiti: künye, tanıtım metinleri, logolar, ikonlar ve indirilebilir ekran görüntüleri.",
         },
         "og_title": {"en": "Press Kit — Lumos Studios", "tr": "Basın Kiti — Lumos Studios"},
         "og_description": {
-            "en": "Fact sheet, logos, icons and screenshots for Delivery Guy: Kurye and Wash Guy.",
-            "tr": "Delivery Guy: Kurye ve Wash Guy için künye, logolar, ikonlar ve ekran görüntüleri.",
+            "en": "Fact sheet, logos, icons and screenshots for Delivery Guy: Courier Rush and Wash Guy.",
+            "tr": "Delivery Guy: Kurye Oyunu ve Wash Guy için künye, logolar, ikonlar ve ekran görüntüleri.",
         },
         "og_image_alt": {"en": "Lumos Studios press kit", "tr": "Lumos Studios basın kiti"},
     },
@@ -100,17 +103,17 @@ PAGES = {
         "url": {"en": "/deliveryguy/", "tr": "/tr/deliveryguy/"},
         "og_type": "website",
         "title": {
-            "en": "Delivery Guy: Kurye — Courier Delivery Game | Lumos Studios",
-            "tr": "Delivery Guy: Kurye — Kurye Oyunu | Lumos Studios",
+            "en": "Delivery Guy: Courier Rush | Lumos Studios",
+            "tr": "Delivery Guy: Kurye Oyunu | Lumos Studios",
         },
         "description": {
-            "en": "Delivery Guy: Kurye is a courier game: load parcels, deliver across five Turkish cities from Antalya to İstanbul and grow your own courier company. Open beta on iOS and Android.",
-            "tr": "Delivery Guy: Kurye bir kurye oyunu: kolileri yükle, Antalya'dan İstanbul'a beş Türk şehrinde teslimat yap, kendi kurye şirketini büyüt. iOS ve Android'de açık test.",
+            "en": "Download Delivery Guy: Courier Rush for free on the App Store. Deliver parcels across five Turkish cities and grow your own courier company.",
+            "tr": "Delivery Guy: Kurye Oyunu’nu App Store’dan ücretsiz indir. Antalya’dan İstanbul’a beş şehirde teslimat yap, kendi kurye şirketini büyüt.",
         },
-        "og_title": {"en": "Delivery Guy: Kurye — the courier game", "tr": "Delivery Guy: Kurye — kurye oyunu"},
+        "og_title": DELIVERY_NAME,
         "og_description": {
-            "en": "Deliver parcels across five Turkish cities and grow your courier company. Open beta on iOS and Android.",
-            "tr": "Beş Türk şehrinde koli teslim et, kurye şirketini büyüt. iOS ve Android'de açık test.",
+            "en": "Deliver parcels across five Turkish cities and grow your courier company. Free on the App Store.",
+            "tr": "Beş Türk şehrinde koli teslim et, kurye şirketini büyüt. App Store’dan ücretsiz indir.",
         },
         "og_image_alt": {"en": "Delivery Guy and Wash Guy icons by Lumos Studios", "tr": "Lumos Studios'tan Delivery Guy ve Wash Guy ikonları"},
     },
@@ -140,19 +143,19 @@ GAMES = {
         "warm": True,
         "shots": ["dg_01_teslimat", "dg_02_gece", "dg_03_yagmur", "dg_04_market", "dg_05_filo", "dg_06_sehirler"],
         "alt": {
-            "dg_01_teslimat": {"en": "Delivery Guy: Kurye: a courier delivering parcels in a pickup truck", "tr": "Delivery Guy: Kurye: kamyonetiyle koli teslim eden kurye"},
-            "dg_02_gece": {"en": "Delivery Guy: Kurye: night deliveries through the city", "tr": "Delivery Guy: Kurye: şehirde gece teslimatları"},
-            "dg_03_yagmur": {"en": "Delivery Guy: Kurye: delivering parcels in the rain", "tr": "Delivery Guy: Kurye: yağmurda koli teslimatı"},
-            "dg_04_market": {"en": "Delivery Guy: Kurye: grocery store deliveries", "tr": "Delivery Guy: Kurye: market teslimatları"},
-            "dg_05_filo": {"en": "Delivery Guy: Kurye: grow your own courier fleet", "tr": "Delivery Guy: Kurye: kendi kurye filonu büyüt"},
-            "dg_06_sehirler": {"en": "Delivery Guy: Kurye: five Turkish cities from Antalya to İstanbul", "tr": "Delivery Guy: Kurye: Antalya'dan İstanbul'a beş Türk şehri"},
+            "dg_01_teslimat": {"en": "Delivery Guy — a courier delivering parcels in a pickup truck", "tr": "Delivery Guy — kamyonetiyle koli teslim eden kurye"},
+            "dg_02_gece": {"en": "Delivery Guy — night deliveries through the city", "tr": "Delivery Guy — şehirde gece teslimatları"},
+            "dg_03_yagmur": {"en": "Delivery Guy — delivering parcels in the rain", "tr": "Delivery Guy — yağmurda koli teslimatı"},
+            "dg_04_market": {"en": "Delivery Guy — grocery store deliveries", "tr": "Delivery Guy — market teslimatları"},
+            "dg_05_filo": {"en": "Delivery Guy — grow your own courier fleet", "tr": "Delivery Guy — kendi kurye filonu büyüt"},
+            "dg_06_sehirler": {"en": "Delivery Guy — five Turkish cities from Antalya to İstanbul", "tr": "Delivery Guy — Antalya'dan İstanbul'a beş Türk şehri"},
         },
     },
 }
 
 GAME_LD = {
     "washguy": {
-        "name": "Wash Guy",
+        "name": {"en": "Wash Guy", "tr": "Wash Guy"},
         "page": "washguy",
         "icon": "/assets/washguy-icon.png",
         "description": {
@@ -161,7 +164,8 @@ GAME_LD = {
         },
     },
     "deliveryguy": {
-        "name": "Delivery Guy: Kurye",
+        "name": DELIVERY_NAME,
+        "download": APP_STORE_URL,
         "page": "deliveryguy",
         "icon": "/assets/deliveryguy-icon.png",
         "description": {
@@ -220,11 +224,13 @@ def jsonld(page, lang):
     def game_ld(key, full):
         g = GAME_LD[key]
         d = {
-            "@type": "VideoGame", "@id": SITE + PAGES[g["page"]]["url"]["en"] + "#game", "name": g["name"],
+            "@type": "VideoGame", "@id": SITE + PAGES[g["page"]]["url"]["en"] + "#game", "name": g["name"][lang],
             "description": g["description"][lang], "url": SITE + PAGES[g["page"]]["url"][lang],
             "image": SITE + g["icon"], "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication",
             "genre": "Simulation", "inLanguage": ["en", "tr"], "publisher": {"@id": SITE + "/#org"},
         }
+        if "download" in g:
+            d["downloadUrl"] = g["download"]
         if full:
             d["screenshot"] = [f"{SITE}/assets/shots/{lang}_{k}.webp" for k in GAMES[key]["shots"]]
         return d
@@ -242,7 +248,7 @@ def jsonld(page, lang):
     elif page == "support":
         graph = [org, {"@type": "ContactPage", "@id": url + "#page", "url": url, "name": p["title"][lang], "inLanguage": lang, "isPartOf": {"@id": SITE + "/#site"}}, crumbs(p["title"][lang])]
     else:
-        graph = [org, game_ld(page, True), crumbs(GAME_LD[page]["name"])]
+        graph = [org, game_ld(page, True), crumbs(GAME_LD[page]["name"][lang])]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -290,6 +296,7 @@ def render(page, lang):
     ctx = {
         "lang": lang, "other": other, "other_label": ui["other_label"], "lang_aria": ui["lang_aria"], "nav_label": ui["nav_label"],
         "alt_url": p["url"][other],
+        "delivery_name": DELIVERY_NAME[lang], "app_store": APP_STORE_URL,
         "canonical": SITE + p["url"][lang],
         "title": p["title"][lang], "description": p["description"][lang],
         "og_title": p["og_title"][lang], "og_description": p["og_description"][lang], "og_image_alt": p["og_image_alt"][lang],
