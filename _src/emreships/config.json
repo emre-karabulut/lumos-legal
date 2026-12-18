@@ -1,0 +1,98 @@
+{
+  "path": "/emreships",
+  "meta": {
+    "title": {
+      "en": "Emre Ships — Small games with big personality",
+      "tr": "Emre Ships — Küçük oyunlar, büyük karakter"
+    },
+    "description": {
+      "en": "Solo developer making small games with big personality. Play Delivery Guy: Courier Rush, free on the App Store. Android beta is open.",
+      "tr": "Küçük ama karakterli oyunlar yapan solo geliştirici. Delivery Guy: Kurye Oyunu App Store'da ücretsiz. Android beta açık."
+    },
+    "og_title": {
+      "en": "Emre Ships — Small games with big personality",
+      "tr": "Emre Ships — Küçük oyunlar, büyük karakter"
+    },
+    "og_description": {
+      "en": "Delivery Guy: Courier Rush is out now. Free on the App Store, Android beta open.",
+      "tr": "Delivery Guy: Kurye Oyunu yayında. App Store'da ücretsiz, Android beta açık."
+    },
+    "og_image": "/assets/emreships/og.jpg",
+    "og_image_alt": {
+      "en": "Emre Ships with the Delivery Guy: Courier Rush icon and a gameplay shot",
+      "tr": "Emre Ships, Delivery Guy: Kurye Oyunu ikonu ve oyun içi görüntü"
+    }
+  },
+  "profile": {
+    "name": "Emre Ships",
+    "bio": {
+      "en": "Solo developer making small games with big personality.",
+      "tr": "Büyük karakterli küçük oyunlar yapan solo geliştirici."
+    },
+    "avatar": "/assets/emreships/avatar-96.webp",
+    "avatar_2x": "/assets/emreships/avatar-192.webp",
+    "avatar_og": "/assets/emreships/avatar-400.webp",
+    "socials": [
+      { "id": "x", "label": "X", "url": "https://x.com/emreships" },
+      { "id": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@emreships" }
+    ]
+  },
+  "analytics": {
+    "enabled": true,
+    "posthog_host": "https://eu.i.posthog.com",
+    "posthog_key": "phc_wk3gYMzmoaoVQ7wwuEgGQ2puGpmXmUZH2JzTbkYekpHv",
+    "allowed_hosts": ["playlumos.com", "www.playlumos.com"]
+  },
+  "games": [
+    {
+      "id": "delivery-guy",
+      "enabled": true,
+      "featured_order": 1,
+      "analytics_name": "Delivery Guy",
+      "name": { "en": "Delivery Guy: Courier Rush", "tr": "Delivery Guy: Kurye Oyunu" },
+      "status": "live",
+      "status_label": { "en": "Out now on iPhone", "tr": "iPhone'da yayında" },
+      "tagline": {
+        "en": "Deliver parcels, upgrade your truck and grow a courier empire across five cities.",
+        "tr": "Koli teslim et, kamyonetini geliştir, beş şehirde kurye imparatorluğu kur."
+      },
+      "chips": [
+        { "en": "Free", "tr": "Ücretsiz" },
+        { "en": "One thumb", "tr": "Tek parmak" },
+        { "en": "Plays offline", "tr": "İnternetsiz" }
+      ],
+      "icon": "/assets/deliveryguy-icon-192.webp",
+      "page": "/deliveryguy/",
+      "media": {
+        "video": "/assets/emreships/delivery-guy.mp4",
+        "poster": "/assets/emreships/delivery-guy-poster.webp",
+        "width": 720,
+        "height": 576,
+        "alt": {
+          "en": "Delivery Guy gameplay: a pickup truck delivers parcels to houses",
+          "tr": "Delivery Guy oynanışı: kamyonet evlere koli teslim ediyor"
+        }
+      },
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "url": "https://apps.apple.com/app/id6805503670",
+          "provider_token": "",
+          "campaign_tokens": {
+            "tiktok": "emreships-tiktok",
+            "instagram": "emreships-instagram",
+            "x": "emreships-x",
+            "default": "emreships-web"
+          }
+        },
+        "android": {
+          "status": "beta",
+          "package": "com.lumosstudios.deliveryguy",
+          "play_url": "https://play.google.com/store/apps/details?id=com.lumosstudios.deliveryguy",
+          "beta_group_url": "https://groups.google.com/g/deliveryguy-test",
+          "beta_optin_url": "https://play.google.com/apps/testing/com.lumosstudios.deliveryguy"
+        }
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import datetime
 import hashlib
 import json
 import pathlib
+import importlib.util
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -348,6 +349,14 @@ def read_lastmods():
     return dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", f.read_text(encoding="utf-8")))
 
 
+def load_emreships():
+    """Emre Ships bağlantı sayfası ayrı üreticide (tools/emreships.py); -I kipinde dosya yoluyla yüklenir."""
+    spec = importlib.util.spec_from_file_location("emreships", ROOT / "tools" / "emreships.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main():
     old = read_lastmods()
     mods = {}
@@ -363,6 +372,20 @@ def main():
             mods[loc] = TODAY if (changed or loc not in old) else old[loc]
             print(("yazıldı  " if changed else "değişmedi"), path.relative_to(ROOT))
 
+    # Emre Ships (/emreships, /tr/emreships): yapılandırmadan üretilir
+    ep_urls = {}
+
+    def ep_write(path, text):
+        changed = not path.exists() or path.read_text(encoding="utf-8") != text
+        if changed:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        print(("yazıldı  " if changed else "değişmedi"), path.relative_to(ROOT))
+        loc = SITE + "/" + str(path.relative_to(ROOT)).removesuffix(".html")
+        mods[loc] = TODAY if (changed or loc not in old) else old[loc]
+
+    ep_urls = load_emreships().build(ep_write)
+
     # sitemap: hreflang karşılıklı bağlı, gizlilik sayfaları çift dilli tek adres
     rows = []
     for page, p in PAGES.items():
@@ -373,6 +396,12 @@ def main():
             ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p["url"]["en"]}"/>'
             prio = "1.0" if page == "home" and lang == "en" else ("0.9" if page == "home" else ("0.8" if page in ("washguy", "deliveryguy") else "0.5"))
             rows.append(f"  <url><loc>{loc}</loc><lastmod>{mods[loc]}</lastmod><changefreq>weekly</changefreq><priority>{prio}</priority>{alts}</url>")
+    for lang in ("en", "tr"):
+        loc = SITE + ep_urls[lang]
+        alts = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{ep_urls[l]}"/>' for l in ("en", "tr")
+        ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ep_urls["en"]}"/>'
+        rows.append(f"  <url><loc>{loc}</loc><lastmod>{mods[loc]}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>{alts}</url>")
     for path, default in (("/washguy/privacy.html", "2026-12-09"), ("/deliveryguy/privacy.html", "2026-12-03")):
         loc = SITE + path
         rows.append(f"  <url><loc>{loc}</loc><lastmod>{old.get(loc, default)}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>")
